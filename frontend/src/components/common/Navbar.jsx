@@ -21,6 +21,7 @@ const Navbar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownTimeoutRef = useRef(null);
   const dropdownContainerRef = useRef(null);
+  const openedViaHoverRef = useRef(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -44,10 +45,14 @@ const Navbar = () => {
     if (dropdownTimeoutRef.current) {
       clearTimeout(dropdownTimeoutRef.current);
     }
+    if (!dropdownOpen) {
+      openedViaHoverRef.current = true;
+    }
     setDropdownOpen(true);
   };
 
   const handleMouseLeave = () => {
+    openedViaHoverRef.current = false;
     dropdownTimeoutRef.current = setTimeout(() => {
       setDropdownOpen(false);
     }, 250);
@@ -57,6 +62,9 @@ const Navbar = () => {
     if (!isAuthenticated) {
       setDropdownOpen(false);
       navigate('/login');
+    } else if (openedViaHoverRef.current) {
+      openedViaHoverRef.current = false;
+      setDropdownOpen(true);
     } else {
       setDropdownOpen((prev) => !prev);
     }

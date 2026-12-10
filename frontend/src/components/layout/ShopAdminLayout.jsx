@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Store,
@@ -11,13 +11,21 @@ import {
   ArrowLeft,
   LogOut,
   ShieldAlert,
-  FolderTree
+  FolderTree,
+  Menu,
+  X
 } from 'lucide-react';
 import { useAuth } from '../../store/hooks';
 
 const ShopAdminLayout = () => {
   const { user, logout, isShopAdmin, loading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   if (loading) {
     return (
@@ -71,22 +79,44 @@ const ShopAdminLayout = () => {
   ];
 
   return (
-    <div className="h-screen w-screen flex bg-slate-100 text-slate-800 overflow-hidden">
-      {/* Sidebar - Stays fixed on left */}
-      <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 h-full border-r border-slate-800 z-20">
+    <div className="h-screen w-full flex bg-slate-100 text-slate-800 overflow-hidden relative">
+      {/* Mobile Sidebar Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs z-30 md:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Sidebar - Responsive drawer on mobile, fixed on desktop */}
+      <aside
+        className={`fixed inset-y-0 left-0 w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 h-full border-r border-slate-800 z-40 transform transition-transform duration-200 ease-out md:static md:translate-x-0 ${
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
         {/* Shop Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold shrink-0 shadow-md">
-            {user?.shop?.logo ? (
-              <img src={user.shop.logo} alt={shopName} className="w-full h-full object-cover rounded-lg" />
-            ) : (
-              <Store size={22} />
-            )}
+        <div className="p-5 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold shrink-0 shadow-md">
+              {user?.shop?.logo ? (
+                <img src={user.shop.logo} alt={shopName} className="w-full h-full object-cover rounded-lg" />
+              ) : (
+                <Store size={22} />
+              )}
+            </div>
+            <div className="min-w-0">
+              <div className="font-bold text-white text-sm truncate">{shopName}</div>
+              <div className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">Independent Merchant</div>
+            </div>
           </div>
-          <div className="min-w-0">
-            <div className="font-bold text-white text-sm truncate">{shopName}</div>
-            <div className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">Independent Merchant</div>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            className="md:hidden text-slate-400 hover:text-white p-1 rounded-lg"
+            aria-label="Close menu"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         {/* Navigation */}
@@ -150,19 +180,29 @@ const ShopAdminLayout = () => {
 
       {/* Main Content - Header stays fixed on top, ONLY main scrolls */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-        <header className="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between shrink-0 shadow-xs z-10">
-          <div>
-            <h1 className="text-xl font-bold text-slate-900">{shopName}</h1>
-            <p className="text-xs text-slate-500">Merchant Management Panel with Data Isolation</p>
+        <header className="bg-white border-b border-slate-200 px-4 py-3 md:px-8 md:py-4 flex items-center justify-between gap-3 shrink-0 shadow-xs z-10">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200 shrink-0"
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
+            </button>
+            <div className="min-w-0">
+              <h1 className="text-base md:text-xl font-bold text-slate-900 truncate">{shopName}</h1>
+              <p className="text-[11px] md:text-xs text-slate-500 truncate">Merchant Management Panel with Data Isolation</p>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden sm:inline-block text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold whitespace-nowrap">
               Live & Accepting Orders
             </span>
           </div>
         </header>
 
-        <main className="flex-1 p-8 overflow-y-auto custom-scrollbar">
+        <main className="flex-1 p-4 md:p-8 overflow-y-auto custom-scrollbar">
           <Outlet />
         </main>
       </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Filter, Search, Store, SlidersHorizontal, X } from 'lucide-react';
+import { Filter, Store, SlidersHorizontal, X, ChevronDown } from 'lucide-react';
 import api from '../../api/axios';
 import RatingStars from '../../components/common/RatingStars';
 
@@ -11,6 +11,7 @@ const ProductsPage = () => {
   const [shops, setShops] = useState([]);
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Filters state from URL or defaults
   const search = searchParams.get('search') || '';
@@ -103,8 +104,29 @@ const ProductsPage = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Filters Sidebar */}
-        <div className="lg:col-span-1 space-y-6">
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <div className="lg:col-span-1 space-y-4">
+          {/* Mobile collapsible toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            className="lg:hidden w-full flex items-center justify-between px-4 py-3 bg-white rounded-2xl border border-slate-200 shadow-xs text-sm font-bold text-slate-900 cursor-pointer"
+          >
+            <span className="flex items-center gap-2">
+              <Filter size={16} className="text-indigo-600" />
+              <span>Filters</span>
+              {(selectedCategory || selectedShop || minPrice || maxPrice || search) && (
+                <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">
+                  Active
+                </span>
+              )}
+            </span>
+            <ChevronDown
+              size={18}
+              className={`text-slate-500 transition-transform duration-200 ${mobileFiltersOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+
+          <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} lg:block bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-6`}>
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <span className="font-bold text-sm text-slate-900 flex items-center gap-2">
                 <Filter size={16} /> Filters

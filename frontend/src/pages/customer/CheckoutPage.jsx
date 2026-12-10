@@ -402,20 +402,20 @@ const CheckoutPage = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label
-                className={`p-4 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between ${
+                className={`p-4 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between gap-3 ${
                   paymentMethod === 'razorpay'
                     ? 'border-indigo-600 bg-indigo-50/40 shadow-xs ring-1 ring-indigo-600/20'
                     : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold shrink-0">
                     <CreditCard size={20} />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-bold text-xs text-slate-900">Razorpay Online Payment</span>
-                      <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                      <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold whitespace-nowrap shrink-0">
                         Test Mode
                       </span>
                     </div>
@@ -428,7 +428,7 @@ const CheckoutPage = () => {
                   value="razorpay"
                   checked={paymentMethod === 'razorpay'}
                   onChange={() => setPaymentMethod('razorpay')}
-                  className="text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                  className="text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer shrink-0"
                 />
               </label>
 

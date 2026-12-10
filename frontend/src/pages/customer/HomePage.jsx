@@ -86,17 +86,17 @@ const DynamicProductShowcase = ({ sec, fallbackProducts }) => {
 
   return (
     <section className="container mx-auto px-4">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 sm:mb-8">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-bold text-slate-900">{sec.title}</h2>
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-semibold flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{sec.title}</h2>
+            <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
               <TrendingUp size={12} /> {sortLabel}
             </span>
           </div>
-          {sec.subtitle && <p className="text-sm text-slate-500">{sec.subtitle}</p>}
+          {sec.subtitle && <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{sec.subtitle}</p>}
         </div>
-        <Link to={targetLink} className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+        <Link to={targetLink} className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 shrink-0 whitespace-nowrap self-start sm:self-auto">
           See all products <ChevronRight size={16} />
         </Link>
       </div>
@@ -352,26 +352,31 @@ const HomePage = () => {
         const displayedCategories = (content.limit && content.limit > 0 && content.limit !== 4)
           ? categories.slice(0, content.limit)
           : categories;
+        const categoryGridCols = displayedCategories.length <= 3
+          ? 'grid-cols-1 sm:grid-cols-3'
+          : displayedCategories.length === 4
+          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+          : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5';
 
         return (
           <section key={sec._id || sec.id} className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 sm:mb-8">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">{sec.title}</h2>
-                {sec.subtitle && <p className="text-sm text-slate-500">{sec.subtitle}</p>}
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{sec.title}</h2>
+                {sec.subtitle && <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{sec.subtitle}</p>}
               </div>
-              <Link to="/products" className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 group">
+              <Link to="/products" className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 group shrink-0 whitespace-nowrap self-start sm:self-auto">
                 <span>All categories ({categories.length})</span>
                 <ChevronRight size={16} className="transform group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-3.5 lg:gap-4">
+            <div className={`grid ${categoryGridCols} gap-4`}>
               {displayedCategories.map((cat) => (
                 <Link
                   key={cat._id || cat.id}
                   to={`/products?category=${cat.slug}`}
-                  className="group relative h-36 sm:h-40 md:h-44 rounded-xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 border border-slate-200/80 hover:-translate-y-1 block bg-slate-900"
+                  className="group relative h-40 md:h-44 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 border border-slate-200/80 hover:-translate-y-1 block bg-slate-900"
                 >
                   <img
                     src={cat.image || 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600'}
@@ -422,17 +427,17 @@ const HomePage = () => {
 
         return (
           <section key={sec._id || sec.id} className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 sm:mb-8">
               <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-2xl font-bold text-slate-900">{sec.title}</h2>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{sec.title}</h2>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
                     <ShieldCheck size={12} /> Verified
                   </span>
                 </div>
-                {sec.subtitle && <p className="text-sm text-slate-500">{sec.subtitle}</p>}
+                {sec.subtitle && <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{sec.subtitle}</p>}
               </div>
-              <Link to="/shops" className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <Link to="/shops" className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 shrink-0 whitespace-nowrap self-start sm:self-auto">
                 Browse all shops <ChevronRight size={16} />
               </Link>
             </div>

@@ -103,7 +103,24 @@ const ShopAdminOrders = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {subOrders.map((sub) => (
+              {loading ? (
+                <tr>
+                  <td colSpan="7" className="py-12 text-center text-slate-400">
+                    Loading shop orders...
+                  </td>
+                </tr>
+              ) : subOrders.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="py-16 text-center">
+                    <ShoppingBag size={36} className="mx-auto text-slate-300 mb-3" />
+                    <div className="font-bold text-slate-800 text-sm">No Shop Orders Yet</div>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {statusFilter ? `No orders with status "${statusFilter}" found.` : 'Orders placed for your store will appear here for fulfillment.'}
+                    </p>
+                  </td>
+                </tr>
+              ) : (
+                subOrders.map((sub) => (
                 <tr key={sub._id} className="hover:bg-slate-50/60 transition">
                   <td className="py-4 px-6">
                     <div className="font-mono font-bold text-slate-900">{sub.subOrderNumber}</div>
@@ -138,13 +155,14 @@ const ShopAdminOrders = () => {
                   <td className="py-4 px-6 text-right">
                     <button
                       onClick={() => openStatusModal(sub)}
-                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition cursor-pointer"
+                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition cursor-pointer whitespace-nowrap"
                     >
                       Update Status
                     </button>
                   </td>
                 </tr>
-              ))}
+              ))
+              )}
             </tbody>
           </table>
         </div>

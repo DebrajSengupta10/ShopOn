@@ -486,10 +486,10 @@ const NewShopkeeperPage = () => {
               )}
 
               {/* Submit Buttons */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
                 <Link
                   to="/"
-                  className="px-5 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
+                  className="px-5 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition text-center"
                 >
                   Cancel & Back to Store
                 </Link>
@@ -497,7 +497,7 @@ const NewShopkeeperPage = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-indigo-600/20 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shadow-lg shadow-indigo-600/20 cursor-pointer disabled:opacity-50"
                 >
                   <Store size={16} />
                   {submitting ? 'Registering Shop...' : 'Register Merchant Shop'}

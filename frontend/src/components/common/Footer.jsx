@@ -83,7 +83,7 @@ const Footer = () => {
         <div>
           <h4 className="text-white font-semibold text-sm mb-3">Customer Service</h4>
           <ul className="space-y-2 text-xs">
-            <li><Link to="/customer-care" className="text-indigo-300 hover:text-white font-semibold transition flex items-center gap-1">📞 24/7 Helpline & Support</Link></li>
+            <li><Link to="/customer-care" className="text-indigo-200 hover:text-white font-semibold transition flex items-center gap-1">📞 24/7 Helpline & Support</Link></li>
             <li><Link to="/my-orders" className="hover:text-indigo-400 transition">Track Orders</Link></li>
             <li><Link to="/cart" className="hover:text-indigo-400 transition">Shopping Cart</Link></li>
             <li><Link to="/profile" className="hover:text-indigo-400 transition">My Account</Link></li>

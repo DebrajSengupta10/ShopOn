@@ -97,7 +97,7 @@ const CartPage = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900">Multi-Shop Cart</h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -106,7 +106,7 @@ const CartPage = () => {
         </div>
         <button
           onClick={clearCart}
-          className="text-xs font-semibold text-rose-600 hover:text-rose-800 flex items-center gap-1 cursor-pointer"
+          className="text-xs font-semibold text-rose-600 hover:text-rose-800 flex items-center gap-1 cursor-pointer whitespace-nowrap self-start sm:self-auto shrink-0"
         >
           <Trash2 size={14} /> Clear entire cart
         </button>
@@ -217,7 +217,7 @@ const CartPage = () => {
               </div>
 
               {/* Shop Sub-total Footer */}
-              <div className="bg-slate-50/50 px-6 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
+              <div className="bg-slate-50/50 px-4 sm:px-6 py-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 text-xs text-slate-600 font-medium">
                 <span>Shop Items Subtotal: ₹{group.subtotal.toLocaleString()}</span>
                 <span>Shipping: {group.shippingFee === 0 ? 'FREE' : `₹${group.shippingFee}`} | Tax: ₹{group.tax.toLocaleString()}</span>
                 <span className="font-bold text-slate-900">Shop Total: ₹{group.groupTotal.toLocaleString()}</span>

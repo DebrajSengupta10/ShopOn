@@ -240,7 +240,7 @@ const ProductDetailPage = () => {
           <div>
             {/* Merchant shop badge - Sold by */}
             {shopSlug && (
-              <div className="flex items-center gap-2 mb-3">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
                 <Link
                   to={`/shops/${shopSlug}`}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold transition group shadow-2xs cursor-pointer"
@@ -334,8 +334,8 @@ const ProductDetailPage = () => {
 
           {/* Quantity Selector & Purchase Actions */}
           <div className="space-y-3 pt-2">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center border border-slate-300 rounded-xl overflow-hidden bg-slate-50">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
+              <div className="flex items-center border border-slate-300 rounded-xl overflow-hidden bg-slate-50 shrink-0">
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -359,7 +359,7 @@ const ProductDetailPage = () => {
                 type="button"
                 onClick={() => handleAddToCart(false)}
                 disabled={currentStock <= 0 || addingToCart}
-                className="flex-1 py-3 px-6 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-md"
+                className="flex-1 min-w-[150px] py-3 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50 cursor-pointer shadow-md"
               >
                 <ShoppingBag size={18} /> {addingToCart ? 'Adding...' : 'Add to Cart'}
               </button>
@@ -368,7 +368,7 @@ const ProductDetailPage = () => {
                 type="button"
                 onClick={() => handleAddToCart(true)}
                 disabled={currentStock <= 0 || addingToCart}
-                className="py-3 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl transition disabled:opacity-50 cursor-pointer shadow-md shadow-indigo-200"
+                className="w-full sm:w-auto py-3 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl transition whitespace-nowrap disabled:opacity-50 cursor-pointer shadow-md shadow-indigo-200"
               >
                 Buy Now
               </button>

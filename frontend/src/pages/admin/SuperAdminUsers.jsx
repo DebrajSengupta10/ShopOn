@@ -78,7 +78,7 @@ const SuperAdminUsers = () => {
       password: '',
       phone: u.phone || '',
       role: u.role,
-      shopId: u.shopId?._id || u.shopId || '',
+      shopId: u.shop?.id || u.shopId?._id || u.shopId || '',
       status: u.status
     });
     setError('');
@@ -209,8 +209,8 @@ const SuperAdminUsers = () => {
                   </td>
 
                   <td className="py-4 px-4">
-                    {u.shopId ? (
-                      <span className="font-semibold text-slate-800">{u.shopId.name}</span>
+                    {(u.shop?.name || u.shopId?.name) ? (
+                      <span className="font-semibold text-slate-800">{u.shop?.name || u.shopId?.name}</span>
                     ) : (
                       <span className="text-slate-400 italic">None</span>
                     )}

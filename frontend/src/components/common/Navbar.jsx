@@ -21,7 +21,6 @@ const Navbar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownTimeoutRef = useRef(null);
   const dropdownContainerRef = useRef(null);
-  const openedViaHoverRef = useRef(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -45,14 +44,10 @@ const Navbar = () => {
     if (dropdownTimeoutRef.current) {
       clearTimeout(dropdownTimeoutRef.current);
     }
-    if (!dropdownOpen) {
-      openedViaHoverRef.current = true;
-    }
     setDropdownOpen(true);
   };
 
   const handleMouseLeave = () => {
-    openedViaHoverRef.current = false;
     dropdownTimeoutRef.current = setTimeout(() => {
       setDropdownOpen(false);
     }, 250);
@@ -62,9 +57,6 @@ const Navbar = () => {
     if (!isAuthenticated) {
       setDropdownOpen(false);
       navigate('/login');
-    } else if (openedViaHoverRef.current) {
-      openedViaHoverRef.current = false;
-      setDropdownOpen(true);
     } else {
       setDropdownOpen((prev) => !prev);
     }
@@ -73,34 +65,34 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs">
       {/* Main Nav */}
-      <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div className="container mx-auto px-4 py-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 md:gap-4">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-            <Store size={22} />
+        <Link to="/" className="flex items-center gap-2 group shrink-0">
+          <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+            <Store size={20} />
           </div>
           <div>
-            <span className="text-2xl font-black tracking-tight text-slate-900 group-hover:text-indigo-600 transition">
+            <span className="text-xl md:text-2xl font-black tracking-tight text-slate-900 group-hover:text-indigo-600 transition">
               Shop<span className="text-indigo-600">On</span>
             </span>
-            <span className="block text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Multi-Shop Market</span>
+            <span className="block text-[9px] md:text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Multi-Shop Market</span>
           </div>
         </Link>
 
         {/* Search Bar */}
-        <form onSubmit={handleSearch} className="flex-1 max-w-xl mx-4">
+        <form onSubmit={handleSearch} className="order-3 w-full md:order-none md:w-auto md:flex-1 md:max-w-xl md:mx-4">
           <div className="relative">
             <input
               type="text"
-              placeholder="Search products, electronics, clothing, brands, or SKUs..."
+              placeholder="Search products, brands, or SKUs..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-300 rounded-full focus:outline-none focus:border-indigo-500 focus:bg-white transition"
+              className="w-full pl-10 pr-20 py-2 text-sm bg-slate-50 border border-slate-300 rounded-full focus:outline-none focus:border-indigo-500 focus:bg-white transition"
             />
             <Search size={18} className="absolute left-3.5 top-2.5 text-slate-400" />
             <button
               type="submit"
-              className="absolute right-1.5 top-1 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-full transition"
+              className="absolute right-1.5 top-1 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-full transition cursor-pointer"
             >
               Search
             </button>
@@ -108,7 +100,7 @@ const Navbar = () => {
         </form>
 
         {/* Navigation Actions */}
-        <div className="flex items-center gap-3 md:gap-4">
+        <div className="flex items-center gap-2.5 md:gap-4 shrink-0">
           {/* Cart Icon */}
           <Link
             to="/cart"
@@ -132,11 +124,10 @@ const Navbar = () => {
           >
             <button
               onClick={handleLoginClick}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border ${
-                isAuthenticated
-                  ? 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
-                  : 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-indigo-100'
-              }`}
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border ${isAuthenticated
+                ? 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+                : 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-indigo-100'
+                }`}
             >
               <User size={15} />
               <span>{isAuthenticated ? (user?.name?.split(' ')[0] || 'Account') : 'Login'}</span>

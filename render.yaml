@@ -41,7 +41,7 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        value: https://shopon-backend.onrender.com/api
+        value: https://shopon-backend-hx8y.onrender.com/api
 
 databases:
   - name: shopon-db

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -30,12 +30,14 @@ const DynamicProductShowcase = ({ sec, fallbackProducts }) => {
   const content = sec.content || {};
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const fallbackRef = useRef(fallbackProducts);
+  fallbackRef.current = fallbackProducts;
 
   useEffect(() => {
     let isMounted = true;
     const fetchShowcaseProducts = async () => {
       try {
-        setLoading(true);
+        if (products.length === 0) setLoading(true);
         const params = {
           limit: content.limit || 8,
           sort: content.sortBy || 'newest'
@@ -52,12 +54,12 @@ const DynamicProductShowcase = ({ sec, fallbackProducts }) => {
           if (res.data.success && res.data.products && res.data.products.length > 0) {
             setProducts(res.data.products);
           } else {
-            setProducts(fallbackProducts.slice(0, content.limit || 8));
+            setProducts((fallbackRef.current || []).slice(0, content.limit || 8));
           }
         }
       } catch (err) {
         if (isMounted) {
-          setProducts(fallbackProducts.slice(0, content.limit || 8));
+          setProducts((fallbackRef.current || []).slice(0, content.limit || 8));
         }
       } finally {
         if (isMounted) setLoading(false);
@@ -68,7 +70,7 @@ const DynamicProductShowcase = ({ sec, fallbackProducts }) => {
     return () => {
       isMounted = false;
     };
-  }, [sec._id, sec.id, content.category, content.sortBy, content.limit, content.filter, fallbackProducts]);
+  }, [sec._id, sec.id, content.category, content.sortBy, content.limit, content.filter]);
 
   const targetLink = content.category
     ? `/products?category=${content.category}&sort=${content.sortBy || 'newest'}`

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ShoppingBag,
@@ -20,7 +20,18 @@ const Navbar = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownTimeoutRef = useRef(null);
+  const dropdownContainerRef = useRef(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (dropdownContainerRef.current && !dropdownContainerRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -44,11 +55,11 @@ const Navbar = () => {
 
   const handleLoginClick = () => {
     if (!isAuthenticated) {
+      setDropdownOpen(false);
       navigate('/login');
     } else {
-      navigate('/profile');
+      setDropdownOpen((prev) => !prev);
     }
-    setDropdownOpen(false);
   };
 
   return (
@@ -104,8 +115,9 @@ const Navbar = () => {
             )}
           </Link>
 
-          {/* Login Button with Hover Dropdown */}
+          {/* Login Button with Hover & Click Dropdown */}
           <div
+            ref={dropdownContainerRef}
             className="relative"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}

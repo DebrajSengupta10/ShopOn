@@ -193,7 +193,7 @@ const ProfilePage = () => {
               <span>Sync Now</span>
             </button>
             <Link
-              to="/orders"
+              to="/my-orders"
               className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 transition"
             >
               <span>My Orders</span>

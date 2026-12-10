@@ -9,6 +9,7 @@ const swaggerUi = require('swagger-ui-express');
 dotenv.config();
 
 const connectDB = require('./config/db');
+const autoBootstrapIfEmpty = require('./seeds/autoBootstrap');
 const swaggerSpec = require('./config/swagger');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -30,9 +31,13 @@ const sectionRoutes = require('./routes/sectionRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 
-// Connect Database
-connectDB();
+// Connect Database and optionally seed empty production DB
+(async () => {
+  await connectDB();
+  await autoBootstrapIfEmpty();
+})();
 
 // Global Middlewares
 app.use(cors());

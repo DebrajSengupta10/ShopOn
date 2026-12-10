@@ -87,7 +87,16 @@ const Footer = () => {
             <li><Link to="/my-orders" className="hover:text-indigo-400 transition">Track Orders</Link></li>
             <li><Link to="/cart" className="hover:text-indigo-400 transition">Shopping Cart</Link></li>
             <li><Link to="/profile" className="hover:text-indigo-400 transition">My Account</Link></li>
-            <li><a href="http://localhost:5000/api/docs" target="_blank" rel="noreferrer" className="hover:text-indigo-400 transition">Swagger API Docs</a></li>
+            <li>
+              <a
+                href={`${(import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '').replace(/\/api$/, '')}/api/docs`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-indigo-400 transition"
+              >
+                Swagger API Docs
+              </a>
+            </li>
           </ul>
         </div>
 

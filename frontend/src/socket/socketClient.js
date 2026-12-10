@@ -1,6 +1,8 @@
 import { io } from 'socket.io-client';
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const derivedBackendOrigin = rawApiUrl ? rawApiUrl.replace(/\/api$/, '') : '';
+const SOCKET_URL = (import.meta.env.VITE_SOCKET_URL || derivedBackendOrigin || 'http://localhost:5000').replace(/\/+$/, '');
 
 let socketInstance = null;
 
